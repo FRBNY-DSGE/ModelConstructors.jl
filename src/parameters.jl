@@ -459,7 +459,7 @@ end
 
 function parameter(key::Symbol,
                    value::Union{T1, V}, #value::Union{S,V},
-                   valuebounds::Interval{T2} = (value,value),
+                   valuebounds::Interval{T2},  # no default: the 2-arg forwarder would duplicate the one above (method overwrite blocks precompilation)
                    transform_parameterization::Interval{T3} = (value,value),
                    transform::U             = Untransformed(),
                    prior::Union{NullableOrPriorUnivariate, NullableOrPriorMultivariate} = NullablePriorUnivariate();
